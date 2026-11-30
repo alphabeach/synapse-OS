@@ -1,4 +1,6 @@
 """Quote matrix and the atomic award -> PO conversion."""
+import pytest
+
 from tests.conftest import item_named
 
 
@@ -118,6 +120,22 @@ def test_out_of_range_quote_numbers_are_400(member):
         assert response.status_code == 400, (bad, response.text)
 
 
+@pytest.mark.parametrize("token", ["1e400", "Infinity", "NaN"])
+def test_non_finite_quote_price_is_rejected_without_poisoning_the_list(member, token):
+    item = item_named(member, "Ethanol 70%")
+    # Raw JSON: Python's json.loads accepts these as inf/nan, as a hostile client can.
+    body = (
+        '{"item_id": %d, "supplier_name": "Infinity Labs", '
+        '"supplier_type": "local_ph", "unit_price": %s}' % (item["id"], token)
+    )
+    response = member.post(
+        "/api/quotes", content=body,
+        headers={"Content-Type": "application/json"},
+    )
+    assert response.status_code == 422, response.text
+    assert member.get("/api/quotes").status_code == 200
+
+
 def test_landed_cost_ignores_client_supplied_totals(member):
     """The server computes landed cost; nothing in the request can set it."""
     item = item_named(member, "Ethanol 70%")
@@ -137,6 +155,36 @@ def test_landed_cost_ignores_client_supplied_totals(member):
     assert response.status_code == 200, response.text
     # 1000 goods + 200 freight + 60 duty + 151.20 VAT, not the supplied 1.
     assert response.json()["landed_cost_php"] == 1411.2
+
+
+def test_zero_cost_item_can_discover_and_import_an_alibaba_deal(admin):
+    created = admin.post("/api/items", json={
+        "name": "Zero Cost Reagent", "unit_cost_php": 0,
+    })
+    assert created.status_code == 200, created.text
+    item = created.json()
+
+    deals = admin.get(
+        "/api/quotes/discover", params={"item_id": item["id"]}
+    ).json()
+    first = deals[0]
+    assert first["unit_price"] >= 0.01
+
+    response = admin.post("/api/quotes", json={
+        "item_id": item["id"],
+        "supplier_name": first["supplier_name"],
+        "supplier_type": "alibaba",
+        "unit_price": first["unit_price"],
+        "currency": "USD",
+        "fx_rate": first["fx_rate"],
+        "moq": first["moq"],
+        "shipping_php": first["shipping_php"],
+        "cold_chain_php": first["cold_chain_php"],
+        "duty_rate": first["duty_rate"],
+        "lead_time_days": first["lead_time_days"],
+        "boc_buffer_days": first["boc_buffer_days"],
+    })
+    assert response.status_code == 200, response.text
 
 
 def test_discover_returns_three_distinct_alibaba_deals_and_marks_imports(member):

@@ -12,6 +12,7 @@ MAX_QTY = 1_000_000
 MAX_DAYS = 3_650
 MAX_MONEY = 10_000_000
 MAX_FX = 1_000
+MAX_PRICE = 1_000_000_000
 
 # Static Alibaba offers used by the deal finder. Prices scale with the item's
 # local unit cost so the demo stays plausible for any item. The supplier names
@@ -28,13 +29,13 @@ class QuoteBody(BaseModel):
     item_id: int
     supplier_name: str
     supplier_type: str
-    unit_price: float
+    unit_price: float = Field(..., gt=0, le=MAX_PRICE, allow_inf_nan=False)
     currency: str = "PHP"
-    fx_rate: float = Field(1, ge=0, le=MAX_FX)
+    fx_rate: float = Field(1, ge=0, le=MAX_FX, allow_inf_nan=False)
     moq: int = 1
-    shipping_php: float = Field(0, ge=0, le=MAX_MONEY)
-    cold_chain_php: float = Field(0, ge=0, le=MAX_MONEY)
-    duty_rate: float = Field(0, ge=0, le=1.0)
+    shipping_php: float = Field(0, ge=0, le=MAX_MONEY, allow_inf_nan=False)
+    cold_chain_php: float = Field(0, ge=0, le=MAX_MONEY, allow_inf_nan=False)
+    duty_rate: float = Field(0, ge=0, le=1.0, allow_inf_nan=False)
     lead_time_days: int = Field(0, ge=0, le=MAX_DAYS)
     boc_buffer_days: int = Field(0, ge=0, le=MAX_DAYS)
     note: str | None = None
@@ -108,7 +109,9 @@ def discover_quotes(item_id: int | None = None,
         }
         deals = []
         for name, factor, moq, ship, cold, duty, lead, buffer in ALIBABA_DEALS:
-            price = round(max(item["unit_cost_php"], 1) * factor / DISCOVER_FX, 2)
+            price = max(
+                round(max(item["unit_cost_php"], 1) * factor / DISCOVER_FX, 2), 0.01
+            )
             deal = decorate({
                 "item_id": item["id"], "supplier_name": name,
                 "supplier_type": "alibaba", "unit_price": price,

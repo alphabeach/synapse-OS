@@ -68,10 +68,17 @@ async def harden(request: Request, call_next):
 @app.exception_handler(RequestValidationError)
 async def validation_handler(request: Request, exc: RequestValidationError):
     # Bad input is a 400 here, not FastAPI's default 422: one convention for
-    # the SPA and the API.
+    # the SPA and the API. Non-finite numbers keep the 422 that Pydantic gives.
+    # Never echo the raw input back: it can be a non-finite float that breaks
+    # JSON serialization, which is the very 500 this handler must prevent.
+    errors = [
+        {key: value for key, value in error.items() if key != "input"}
+        for error in exc.errors()
+    ]
+    status_code = 422 if any(e.get("type") == "finite_number" for e in errors) else 400
     return JSONResponse(
-        {"detail": "invalid request", "errors": jsonable_encoder(exc.errors())},
-        status_code=400,
+        {"detail": "invalid request", "errors": jsonable_encoder(errors)},
+        status_code=status_code,
     )
 
 
