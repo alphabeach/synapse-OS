@@ -1,0 +1,39 @@
+# Synapse Lab Ops -- one FastAPI/SQLite machine on a Fly volume.
+# Before the first deploy, create the volume and pin one machine:
+#   flyctl volumes create synapse_data --size 1
+#   flyctl scale count 1
+# A second machine would get its own SQLite file: split-brain writes, no shared
+# sessions. Keep the count at 1 whenever the app is scaled.
+
+app = "synapse-lab-ops"   # CHANGE ME: must be globally unique on Fly
+primary_region = "sin"    # nearest Fly region to the Philippines
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DB_PATH = "/data/synapse_lab.db"
+  COOKIE_SECURE = "1"
+  DEMO_LOGIN = "1"
+
+[[mounts]]
+  source = "synapse_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8770
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
