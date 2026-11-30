@@ -235,11 +235,13 @@ def receive_purchase_order(po_id: int, body: ReceiveBody,
             return {"ok": True, "status": "discrepancy_hold",
                     "detail": _po_detail(conn, po_id)}
 
+        lot_number = (body.lot_number or "").strip()
+        location = (body.location or "").strip()
         missing = [
             name for name, value in (
-                ("lot_number", body.lot_number),
+                ("lot_number", lot_number),
                 ("expiry_date", body.expiry_date),
-                ("location", body.location),
+                ("location", location),
                 ("cold_chain_ok", body.cold_chain_ok),
             ) if value is None or value == ""
         ]
@@ -259,8 +261,8 @@ def receive_purchase_order(po_id: int, body: ReceiveBody,
             """INSERT INTO lot (item_id, po_id, lot_number, expiry_date, quantity,
                                 location, cold_chain_ok, received_date)
                VALUES (?, ?, ?, ?, ?, ?, ?, date('now', '+8 hours'))""",
-            (po["item_id"], po_id, body.lot_number.strip(), expiry, po["quantity"],
-             body.location.strip(), int(bool(body.cold_chain_ok))),
+            (po["item_id"], po_id, lot_number, expiry, po["quantity"],
+             location, int(bool(body.cold_chain_ok))),
         ).lastrowid
         conn.execute(
             "UPDATE item SET quantity_on_hand = quantity_on_hand + ? WHERE id = ?",
@@ -276,7 +278,7 @@ def receive_purchase_order(po_id: int, body: ReceiveBody,
         )
         audit.record(
             conn, user, "po.receive", "purchase_order", po_id,
-            f"lot {body.lot_number.strip()} exp {expiry} +{po['quantity']}",
+            f"lot {lot_number} exp {expiry} +{po['quantity']}",
         )
         conn.commit()
         return {

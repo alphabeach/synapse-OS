@@ -81,6 +81,24 @@ def test_receive_mints_lot_and_increments_stock(member, db):
     ).fetchone()[0] == 1
 
 
+def test_receive_rejects_whitespace_only_lot_and_location(member, db):
+    po = _seeded_po(member)
+    for field in ("lot_number", "location"):
+        payload = {
+            "lot_number": "WS-LOT", "expiry_date": "2027-06-30",
+            "location": "Lab Bench", "cold_chain_ok": True,
+        }
+        payload[field] = "   "
+        response = member.post(
+            f"/api/purchase-orders/{po['id']}/receive", json=payload
+        )
+        assert response.status_code == 400, response.text
+        assert field in response.json()["detail"]
+    assert db.execute(
+        "SELECT COUNT(*) FROM lot WHERE po_id = ?", (po["id"],)
+    ).fetchone()[0] == 0
+
+
 def test_discrepancy_opens_a_hold_without_minting_a_lot(member, db):
     po = _seeded_po(member)
     response = member.post(
