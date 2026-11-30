@@ -17,6 +17,8 @@ def main():
         host=os.environ.get("HOST", "0.0.0.0"),
         port=int(os.environ.get("PORT", "8770")),
         workers=1,
+        proxy_headers=True,
+        forwarded_allow_ips=os.environ.get("FORWARDED_ALLOW_IPS", "*"),
     )
 
 

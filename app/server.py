@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from app import auth
+from app import auth, db
 from app.routes import auth as auth_routes
 from app.routes import customs, inventory, quotes
 
@@ -92,6 +92,25 @@ async def integrity_handler(request: Request, exc: sqlite3.IntegrityError):
 async def overflow_handler(request: Request, exc: OverflowError):
     # An integer beyond SQLite's signed 64-bit range is bad input, not a 500.
     return JSONResponse({"detail": "number out of range"}, status_code=400)
+
+
+@app.exception_handler(ValueError)
+async def value_error_handler(request: Request, exc: ValueError):
+    # A non-finite value that reaches serialization must not leak a 500.
+    return JSONResponse({"detail": "invalid number"}, status_code=400)
+
+
+@app.get("/health")
+def health():
+    try:
+        conn = db.get_conn()
+        try:
+            conn.execute("SELECT 1").fetchone()
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return JSONResponse({"status": "unavailable"}, status_code=503)
+    return {"status": "ok"}
 
 
 app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="web")
