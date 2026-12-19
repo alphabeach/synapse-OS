@@ -1,0 +1,667 @@
+{
+  "timestamp_utc": "20261219T160156Z",
+  "source_db": "C:\\exin-lab-ops\\benchmarks\\bench.db",
+  "warm_samples": 25,
+  "chase_timestamp_and_equivalence": {
+    "purchase_order_rows": 10000,
+    "canonical_space_timestamp_rows": 10000,
+    "contains_T_rows": 0,
+    "contains_timezone_suffix_rows": 0,
+    "format_verified": true,
+    "equivalence_all_cases": true,
+    "cases": [
+      {
+        "reference_now": "2026-12-02 05:00:00",
+        "hours": 0,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 05:00:00",
+        "hours": 1,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 05:00:00",
+        "hours": 24,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 05:00:00",
+        "hours": 48,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 05:00:00",
+        "hours": 72,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 05:00:00",
+        "hours": 168,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 06:00:00",
+        "hours": 0,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 06:00:00",
+        "hours": 1,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 06:00:00",
+        "hours": 24,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 06:00:00",
+        "hours": 48,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 06:00:00",
+        "hours": 72,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 06:00:00",
+        "hours": 168,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 07:00:00",
+        "hours": 0,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 07:00:00",
+        "hours": 1,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 07:00:00",
+        "hours": 24,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 07:00:00",
+        "hours": 48,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 07:00:00",
+        "hours": 72,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 07:00:00",
+        "hours": 168,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 08:00:00",
+        "hours": 0,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 08:00:00",
+        "hours": 1,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 08:00:00",
+        "hours": 24,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 08:00:00",
+        "hours": 48,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 08:00:00",
+        "hours": 72,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 08:00:00",
+        "hours": 168,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 09:00:00",
+        "hours": 0,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 09:00:00",
+        "hours": 1,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 09:00:00",
+        "hours": 24,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 09:00:00",
+        "hours": 48,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 09:00:00",
+        "hours": 72,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-02 09:00:00",
+        "hours": 168,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-19 16:01:45",
+        "hours": 0,
+        "old_count": 1875,
+        "new_count": 1875,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-19 16:01:45",
+        "hours": 1,
+        "old_count": 1875,
+        "new_count": 1875,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-19 16:01:45",
+        "hours": 24,
+        "old_count": 624,
+        "new_count": 624,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-19 16:01:45",
+        "hours": 48,
+        "old_count": 624,
+        "new_count": 624,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-19 16:01:45",
+        "hours": 72,
+        "old_count": 624,
+        "new_count": 624,
+        "ids_identical": true
+      },
+      {
+        "reference_now": "2026-12-19 16:01:45",
+        "hours": 168,
+        "old_count": 0,
+        "new_count": 0,
+        "ids_identical": true
+      }
+    ]
+  },
+  "index_sizes": [
+    {
+      "index": "idx_lot_available_fefo",
+      "ddl": "CREATE INDEX idx_lot_available_fefo ON lot(item_id, expiry_date, id, location) WHERE quantity > 0",
+      "pages_delta": 171,
+      "allocated_bytes_delta": 700416,
+      "file_bytes_delta": 700416,
+      "db_after": {
+        "file_bytes": 13455360,
+        "page_count": 3285,
+        "page_size": 4096,
+        "allocated_bytes": 13455360
+      }
+    },
+    {
+      "index": "idx_item_status_name",
+      "ddl": "CREATE INDEX idx_item_status_name ON item(status, name)",
+      "pages_delta": 118,
+      "allocated_bytes_delta": 483328,
+      "file_bytes_delta": 483328,
+      "db_after": {
+        "file_bytes": 13238272,
+        "page_count": 3232,
+        "page_size": 4096,
+        "allocated_bytes": 13238272
+      }
+    },
+    {
+      "index": "idx_lot_available_fefo",
+      "ddl": "CREATE INDEX idx_lot_available_fefo ON lot(item_id, expiry_date, id, location) WHERE quantity > 0",
+      "pages_delta": 171,
+      "allocated_bytes_delta": 700416,
+      "file_bytes_delta": 700416,
+      "db_after": {
+        "file_bytes": 13455360,
+        "page_count": 3285,
+        "page_size": 4096,
+        "allocated_bytes": 13455360
+      }
+    },
+    {
+      "index": "idx_item_status_name",
+      "ddl": "CREATE INDEX idx_item_status_name ON item(status, name)",
+      "pages_delta": 118,
+      "allocated_bytes_delta": 483328,
+      "file_bytes_delta": 483328,
+      "db_after": {
+        "file_bytes": 13938688,
+        "page_count": 3403,
+        "page_size": 4096,
+        "allocated_bytes": 13938688
+      }
+    },
+    {
+      "index": "idx_lot_available_fefo",
+      "ddl": "CREATE INDEX idx_lot_available_fefo ON lot(item_id, expiry_date, id, location) WHERE quantity > 0",
+      "pages_delta": 171,
+      "allocated_bytes_delta": 700416,
+      "file_bytes_delta": 700416,
+      "db_after": {
+        "file_bytes": 13455360,
+        "page_count": 3285,
+        "page_size": 4096,
+        "allocated_bytes": 13455360
+      }
+    },
+    {
+      "index": "idx_item_status_name",
+      "ddl": "CREATE INDEX idx_item_status_name ON item(status, name)",
+      "pages_delta": 118,
+      "allocated_bytes_delta": 483328,
+      "file_bytes_delta": 483328,
+      "db_after": {
+        "file_bytes": 13938688,
+        "page_count": 3403,
+        "page_size": 4096,
+        "allocated_bytes": 13938688
+      }
+    },
+    {
+      "index": "idx_lot_expiring",
+      "ddl": "CREATE INDEX idx_lot_expiring ON lot(expiry_date, id) WHERE quantity > 0",
+      "pages_delta": 104,
+      "allocated_bytes_delta": 425984,
+      "file_bytes_delta": 425984,
+      "db_after": {
+        "file_bytes": 13180928,
+        "page_count": 3218,
+        "page_size": 4096,
+        "allocated_bytes": 13180928
+      }
+    },
+    {
+      "index": "idx_po_chase",
+      "ddl": "CREATE INDEX idx_po_chase ON purchase_order(last_followup_at) WHERE is_import = 1 AND status NOT IN ('received', 'cancelled')",
+      "pages_delta": 14,
+      "allocated_bytes_delta": 57344,
+      "file_bytes_delta": 57344,
+      "db_after": {
+        "file_bytes": 12812288,
+        "page_count": 3128,
+        "page_size": 4096,
+        "allocated_bytes": 12812288
+      }
+    },
+    {
+      "index": "idx_po_import_followup",
+      "ddl": "CREATE INDEX idx_po_import_followup ON purchase_order(is_import, last_followup_at)",
+      "pages_delta": 70,
+      "allocated_bytes_delta": 286720,
+      "file_bytes_delta": 286720,
+      "db_after": {
+        "file_bytes": 13041664,
+        "page_count": 3184,
+        "page_size": 4096,
+        "allocated_bytes": 13041664
+      }
+    }
+  ],
+  "experiments": [
+    {
+      "scenario": "items_base",
+      "query": "items_list",
+      "result": {
+        "row_count": 10000,
+        "plan": [
+          "SCAN i",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 32.2612,
+          "median_ms": 30.8457,
+          "min_ms": 29.5325,
+          "p95_ms": 36.5238,
+          "max_ms": 48.638
+        }
+      }
+    },
+    {
+      "scenario": "items_fefo",
+      "query": "items_list",
+      "result": {
+        "row_count": 10000,
+        "plan": [
+          "SCAN i",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 31.0501,
+          "median_ms": 30.2654,
+          "min_ms": 29.749,
+          "p95_ms": 35.1294,
+          "max_ms": 35.7518
+        }
+      }
+    },
+    {
+      "scenario": "items_order_rewrite_only",
+      "query": "items_list",
+      "result": {
+        "row_count": 10000,
+        "plan": [
+          "SCAN i",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 31.8133,
+          "median_ms": 31.5793,
+          "min_ms": 30.7776,
+          "p95_ms": 33.0847,
+          "max_ms": 35.851
+        }
+      }
+    },
+    {
+      "scenario": "items_status_index_only",
+      "query": "items_list",
+      "result": {
+        "row_count": 10000,
+        "plan": [
+          "SCAN i USING INDEX idx_item_status_name",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 38.1502,
+          "median_ms": 37.5317,
+          "min_ms": 36.748,
+          "p95_ms": 40.5951,
+          "max_ms": 46.5553
+        }
+      }
+    },
+    {
+      "scenario": "items_both",
+      "query": "items_list",
+      "result": {
+        "row_count": 10000,
+        "plan": [
+          "SCAN i USING INDEX idx_item_status_name",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 39.0939,
+          "median_ms": 38.332,
+          "min_ms": 37.2459,
+          "p95_ms": 43.3569,
+          "max_ms": 43.7474
+        }
+      }
+    },
+    {
+      "scenario": "items_search_both",
+      "query": "items_search",
+      "result": {
+        "row_count": 167,
+        "plan": [
+          "SCAN i USING INDEX idx_item_status_name",
+          "CORRELATED SCALAR SUBQUERY 1",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 1.4825,
+          "median_ms": 1.4001,
+          "min_ms": 1.325,
+          "p95_ms": 1.7537,
+          "max_ms": 2.3849
+        }
+      }
+    },
+    {
+      "scenario": "expiring_base",
+      "query": "dashboard_expiring",
+      "result": {
+        "row_count": 390,
+        "plan": [
+          "SCAN i",
+          "SEARCH l USING INDEX idx_lot_item_expiry (item_id=? AND expiry_date<?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 5.0595,
+          "median_ms": 4.9166,
+          "min_ms": 4.5792,
+          "p95_ms": 5.7412,
+          "max_ms": 5.7524
+        }
+      }
+    },
+    {
+      "scenario": "expiring_index",
+      "query": "dashboard_expiring",
+      "result": {
+        "row_count": 390,
+        "plan": [
+          "SEARCH l USING INDEX idx_lot_expiring (expiry_date<?)",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 2.4129,
+          "median_ms": 2.3348,
+          "min_ms": 2.1019,
+          "p95_ms": 2.9903,
+          "max_ms": 3.2225
+        }
+      }
+    },
+    {
+      "scenario": "chase_base",
+      "query": "dashboard_chase",
+      "result": {
+        "row_count": 624,
+        "plan": [
+          "SCAN p",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 1.8338,
+          "median_ms": 1.7711,
+          "min_ms": 1.6856,
+          "p95_ms": 2.0991,
+          "max_ms": 2.4011
+        }
+      }
+    },
+    {
+      "scenario": "chase_rewrite_only",
+      "query": "dashboard_chase",
+      "result": {
+        "row_count": 624,
+        "plan": [
+          "SCAN p",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 1.7844,
+          "median_ms": 1.7398,
+          "min_ms": 1.655,
+          "p95_ms": 2.0484,
+          "max_ms": 2.1591
+        }
+      }
+    },
+    {
+      "scenario": "chase_partial_index",
+      "query": "dashboard_chase",
+      "result": {
+        "row_count": 624,
+        "plan": [
+          "SEARCH p USING INDEX idx_po_chase (last_followup_at<?)",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 0.8761,
+          "median_ms": 0.835,
+          "min_ms": 0.8223,
+          "p95_ms": 1.0378,
+          "max_ms": 1.1302
+        }
+      }
+    },
+    {
+      "scenario": "chase_full_index",
+      "query": "dashboard_chase",
+      "result": {
+        "row_count": 624,
+        "plan": [
+          "SEARCH p USING INDEX idx_po_import_followup (is_import=? AND last_followup_at<?)",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 2.386,
+          "median_ms": 2.3446,
+          "min_ms": 2.2745,
+          "p95_ms": 2.61,
+          "max_ms": 2.6627
+        }
+      }
+    },
+    {
+      "scenario": "quotes_base",
+      "query": "quotes_list",
+      "result": {
+        "row_count": 20000,
+        "plan": [
+          "SCAN q USING INDEX idx_quote_item",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)",
+          "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 77.1922,
+          "median_ms": 73.3194,
+          "min_ms": 65.4296,
+          "p95_ms": 98.9509,
+          "max_ms": 115.9621
+        }
+      }
+    },
+    {
+      "scenario": "quotes_no_sql_order",
+      "query": "quotes_list",
+      "result": {
+        "row_count": 20000,
+        "plan": [
+          "SCAN q",
+          "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+        ],
+        "warm_ms": {
+          "samples": 25,
+          "avg_ms": 76.2128,
+          "median_ms": 68.083,
+          "min_ms": 58.481,
+          "p95_ms": 107.0302,
+          "max_ms": 112.196
+        }
+      }
+    }
+  ]
+}

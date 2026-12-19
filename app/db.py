@@ -9,7 +9,7 @@ SCHEMA_PATH = BASE_DIR / "schema.sql"
 
 # schema.sql builds a fresh database complete, so a new file is stamped at this
 # version and skips every migration step.
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 # Append (version, sql) steps here for an EXISTING database. Never edit or
 # renumber a released step. Each step is applied with its own version stamp in
@@ -54,6 +54,14 @@ _MIGRATIONS = [
         CREATE INDEX idx_po_item ON purchase_order(item_id);
         CREATE UNIQUE INDEX idx_po_one_per_quote
             ON purchase_order(quote_id) WHERE status != 'cancelled';
+    """),
+    # v3: benchmark-verified partial indexes for alert expiry and chase scans.
+    (3, """
+        CREATE INDEX IF NOT EXISTS idx_lot_expiring
+            ON lot(expiry_date, id) WHERE quantity > 0;
+        CREATE INDEX IF NOT EXISTS idx_po_chase
+            ON purchase_order(last_followup_at)
+            WHERE is_import = 1 AND status NOT IN ('received', 'cancelled');
     """),
 ]
 

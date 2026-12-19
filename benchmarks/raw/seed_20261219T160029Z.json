@@ -1,0 +1,24 @@
+{
+  "db_path": "C:\\exin-lab-ops\\benchmarks\\bench.db",
+  "created_or_seeded_now": true,
+  "seed": 20261219,
+  "row_counts": {
+    "app_user": 3,
+    "session": 0,
+    "login_throttle": 0,
+    "app_setting": 2,
+    "item": 10000,
+    "quote": 20000,
+    "purchase_order": 10000,
+    "lot": 20000,
+    "audit_log": 40000
+  },
+  "total_rows": 100005,
+  "expected_total_rows": 100005,
+  "db_file_bytes": 12754944,
+  "page_count": 3114,
+  "page_size": 4096,
+  "journal_mode": "wal",
+  "user_version": 2,
+  "seed_timestamp_utc": "20261219T160029Z"
+}

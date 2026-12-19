@@ -1,6 +1,10 @@
 *.db
 *.db-wal
 *.db-shm
+benchmarks/*.db
+benchmarks/*.db-wal
+benchmarks/*.db-shm
+benchmarks/bench.db*
 __pycache__/
 .pytest_cache/
 .venv/

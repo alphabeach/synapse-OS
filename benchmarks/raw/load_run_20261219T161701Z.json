@@ -1,0 +1,579 @@
+{
+  "timestamp_utc": "20261219T161701Z",
+  "dataset": "seeded synthetic local benchmark",
+  "source_db": "C:\\exin-lab-ops\\benchmarks\\bench.db",
+  "load_db": "C:\\exin-lab-ops\\benchmarks\\load.db",
+  "locust_version": "2.48.0",
+  "method": {
+    "wait_time": "between(0.1, 0.2) seconds",
+    "task_weights": {
+      "GET /api/items?q=...": 5,
+      "POST /api/items/{id}/restock": 2,
+      "POST /api/items/{id}/consume": 2,
+      "POST /api/quotes/{id}/award": 1
+    },
+    "spawn_rate": "equal to target user count per stage",
+    "note": "Each stage is a fresh Locust process; warm-up is not included in steady-state metrics. Login runs once outside Locust."
+  },
+  "stages": [
+    {
+      "name": "warmup",
+      "users": 10,
+      "duration_s": 10,
+      "steady_state": false,
+      "started_unix": 1797697024.003,
+      "returncode": 0,
+      "quote_pool_size": 1000,
+      "raw": {
+        "stdout": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_warmup_stdout.txt",
+        "stats_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_warmup_stats.csv",
+        "stats_history_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_warmup_stats_history.csv",
+        "failures_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_warmup_failures.csv"
+      },
+      "metrics": {
+        "aggregated": {
+          "request_count": 413,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 46.8971,
+          "failures_per_sec": 0.0,
+          "median_ms": 52.0,
+          "avg_ms": 57.46,
+          "min_ms": 17.82,
+          "p95_ms": 110.0,
+          "p99_ms": 180.0,
+          "max_ms": 231.48
+        },
+        "endpoints": {
+          "/api/items/{id}/consume": {
+            "request_count": 76,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 8.63,
+            "failures_per_sec": 0.0,
+            "median_ms": 43.0,
+            "avg_ms": 45.11,
+            "min_ms": 19.19,
+            "p95_ms": 76.0,
+            "p99_ms": 107.0,
+            "max_ms": 107.33
+          },
+          "/api/items/{id}/restock": {
+            "request_count": 82,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 9.3113,
+            "failures_per_sec": 0.0,
+            "median_ms": 49.0,
+            "avg_ms": 53.76,
+            "min_ms": 17.82,
+            "p95_ms": 130.0,
+            "p99_ms": 175.0,
+            "max_ms": 175.04
+          },
+          "/api/items?q=...": {
+            "request_count": 208,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 23.6189,
+            "failures_per_sec": 0.0,
+            "median_ms": 60.0,
+            "avg_ms": 65.51,
+            "min_ms": 24.27,
+            "p95_ms": 120.0,
+            "p99_ms": 200.0,
+            "max_ms": 227.34
+          },
+          "/api/quotes/{id}/award": {
+            "request_count": 47,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 5.337,
+            "failures_per_sec": 0.0,
+            "median_ms": 45.0,
+            "avg_ms": 48.23,
+            "min_ms": 20.74,
+            "p95_ms": 73.0,
+            "p99_ms": 230.0,
+            "max_ms": 231.48
+          }
+        },
+        "slowest_endpoint_by_p95": {
+          "name": "/api/items/{id}/restock",
+          "request_count": 82,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 9.3113,
+          "failures_per_sec": 0.0,
+          "median_ms": 49.0,
+          "avg_ms": 53.76,
+          "min_ms": 17.82,
+          "p95_ms": 130.0,
+          "p99_ms": 175.0,
+          "max_ms": 175.04
+        },
+        "slowest_endpoint_by_avg": {
+          "name": "/api/items?q=...",
+          "request_count": 208,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 23.6189,
+          "failures_per_sec": 0.0,
+          "median_ms": 60.0,
+          "avg_ms": 65.51,
+          "min_ms": 24.27,
+          "p95_ms": 120.0,
+          "p99_ms": 200.0,
+          "max_ms": 227.34
+        },
+        "failure_rows": []
+      }
+    },
+    {
+      "name": "10",
+      "users": 10,
+      "duration_s": 30,
+      "steady_state": true,
+      "started_unix": 1797697035.808,
+      "returncode": 0,
+      "quote_pool_size": 1000,
+      "raw": {
+        "stdout": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_10_stdout.txt",
+        "stats_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_10_stats.csv",
+        "stats_history_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_10_stats_history.csv",
+        "failures_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_10_failures.csv"
+      },
+      "metrics": {
+        "aggregated": {
+          "request_count": 1428,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 49.4449,
+          "failures_per_sec": 0.0,
+          "median_ms": 41.0,
+          "avg_ms": 46.9,
+          "min_ms": 10.57,
+          "p95_ms": 98.0,
+          "p99_ms": 150.0,
+          "max_ms": 288.74
+        },
+        "endpoints": {
+          "/api/items/{id}/consume": {
+            "request_count": 289,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 10.0067,
+            "failures_per_sec": 0.0,
+            "median_ms": 36.0,
+            "avg_ms": 42.36,
+            "min_ms": 11.18,
+            "p95_ms": 81.0,
+            "p99_ms": 160.0,
+            "max_ms": 222.03
+          },
+          "/api/items/{id}/restock": {
+            "request_count": 274,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 9.4873,
+            "failures_per_sec": 0.0,
+            "median_ms": 36.0,
+            "avg_ms": 42.87,
+            "min_ms": 10.57,
+            "p95_ms": 100.0,
+            "p99_ms": 160.0,
+            "max_ms": 222.98
+          },
+          "/api/items?q=...": {
+            "request_count": 696,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 24.0992,
+            "failures_per_sec": 0.0,
+            "median_ms": 47.0,
+            "avg_ms": 52.2,
+            "min_ms": 13.76,
+            "p95_ms": 100.0,
+            "p99_ms": 150.0,
+            "max_ms": 288.74
+          },
+          "/api/quotes/{id}/award": {
+            "request_count": 169,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 5.8517,
+            "failures_per_sec": 0.0,
+            "median_ms": 33.0,
+            "avg_ms": 39.34,
+            "min_ms": 11.45,
+            "p95_ms": 86.0,
+            "p99_ms": 160.0,
+            "max_ms": 238.43
+          }
+        },
+        "slowest_endpoint_by_p95": {
+          "name": "/api/items?q=...",
+          "request_count": 696,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 24.0992,
+          "failures_per_sec": 0.0,
+          "median_ms": 47.0,
+          "avg_ms": 52.2,
+          "min_ms": 13.76,
+          "p95_ms": 100.0,
+          "p99_ms": 150.0,
+          "max_ms": 288.74
+        },
+        "slowest_endpoint_by_avg": {
+          "name": "/api/items?q=...",
+          "request_count": 696,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 24.0992,
+          "failures_per_sec": 0.0,
+          "median_ms": 47.0,
+          "avg_ms": 52.2,
+          "min_ms": 13.76,
+          "p95_ms": 100.0,
+          "p99_ms": 150.0,
+          "max_ms": 288.74
+        },
+        "failure_rows": []
+      }
+    },
+    {
+      "name": "25",
+      "users": 25,
+      "duration_s": 30,
+      "steady_state": true,
+      "started_unix": 1797697067.69,
+      "returncode": 0,
+      "quote_pool_size": 2000,
+      "raw": {
+        "stdout": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_25_stdout.txt",
+        "stats_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_25_stats.csv",
+        "stats_history_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_25_stats_history.csv",
+        "failures_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_25_failures.csv"
+      },
+      "metrics": {
+        "aggregated": {
+          "request_count": 2464,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 84.9631,
+          "failures_per_sec": 0.0,
+          "median_ms": 130.0,
+          "avg_ms": 140.35,
+          "min_ms": 12.69,
+          "p95_ms": 270.0,
+          "p99_ms": 380.0,
+          "max_ms": 1675.9
+        },
+        "endpoints": {
+          "/api/items/{id}/consume": {
+            "request_count": 486,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 16.7581,
+            "failures_per_sec": 0.0,
+            "median_ms": 100.0,
+            "avg_ms": 116.06,
+            "min_ms": 19.63,
+            "p95_ms": 220.0,
+            "p99_ms": 390.0,
+            "max_ms": 1374.38
+          },
+          "/api/items/{id}/restock": {
+            "request_count": 478,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 16.4823,
+            "failures_per_sec": 0.0,
+            "median_ms": 100.0,
+            "avg_ms": 123.01,
+            "min_ms": 12.69,
+            "p95_ms": 270.0,
+            "p99_ms": 530.0,
+            "max_ms": 1303.17
+          },
+          "/api/items?q=...": {
+            "request_count": 1244,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 42.8953,
+            "failures_per_sec": 0.0,
+            "median_ms": 150.0,
+            "avg_ms": 158.38,
+            "min_ms": 25.21,
+            "p95_ms": 280.0,
+            "p99_ms": 350.0,
+            "max_ms": 429.68
+          },
+          "/api/quotes/{id}/award": {
+            "request_count": 256,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 8.8273,
+            "failures_per_sec": 0.0,
+            "median_ms": 100.0,
+            "avg_ms": 131.27,
+            "min_ms": 24.26,
+            "p95_ms": 290.0,
+            "p99_ms": 570.0,
+            "max_ms": 1675.9
+          }
+        },
+        "slowest_endpoint_by_p95": {
+          "name": "/api/quotes/{id}/award",
+          "request_count": 256,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 8.8273,
+          "failures_per_sec": 0.0,
+          "median_ms": 100.0,
+          "avg_ms": 131.27,
+          "min_ms": 24.26,
+          "p95_ms": 290.0,
+          "p99_ms": 570.0,
+          "max_ms": 1675.9
+        },
+        "slowest_endpoint_by_avg": {
+          "name": "/api/items?q=...",
+          "request_count": 1244,
+          "failure_count": 0,
+          "error_rate_pct": 0.0,
+          "requests_per_sec": 42.8953,
+          "failures_per_sec": 0.0,
+          "median_ms": 150.0,
+          "avg_ms": 158.38,
+          "min_ms": 25.21,
+          "p95_ms": 280.0,
+          "p99_ms": 350.0,
+          "max_ms": 429.68
+        },
+        "failure_rows": []
+      }
+    },
+    {
+      "name": "50",
+      "users": 50,
+      "duration_s": 30,
+      "steady_state": true,
+      "started_unix": 1797697099.66,
+      "returncode": 1,
+      "quote_pool_size": 3500,
+      "raw": {
+        "stdout": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_50_stdout.txt",
+        "stats_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_50_stats.csv",
+        "stats_history_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_50_stats_history.csv",
+        "failures_csv": "C:\\exin-lab-ops\\benchmarks\\raw\\load_20261219T161701Z_50_failures.csv"
+      },
+      "metrics": {
+        "aggregated": {
+          "request_count": 2514,
+          "failure_count": 9,
+          "error_rate_pct": 0.358,
+          "requests_per_sec": 85.7703,
+          "failures_per_sec": 0.3071,
+          "median_ms": 240.0,
+          "avg_ms": 420.77,
+          "min_ms": 23.88,
+          "p95_ms": 1600.0,
+          "p99_ms": 4000.0,
+          "max_ms": 5702.95
+        },
+        "endpoints": {
+          "/api/items/{id}/consume": {
+            "request_count": 532,
+            "failure_count": 4,
+            "error_rate_pct": 0.7519,
+            "requests_per_sec": 18.1503,
+            "failures_per_sec": 0.1365,
+            "median_ms": 170.0,
+            "avg_ms": 487.13,
+            "min_ms": 23.88,
+            "p95_ms": 2300.0,
+            "p99_ms": 4700.0,
+            "max_ms": 5702.95
+          },
+          "/api/items/{id}/restock": {
+            "request_count": 536,
+            "failure_count": 5,
+            "error_rate_pct": 0.9328,
+            "requests_per_sec": 18.2867,
+            "failures_per_sec": 0.1706,
+            "median_ms": 180.0,
+            "avg_ms": 541.06,
+            "min_ms": 31.03,
+            "p95_ms": 2800.0,
+            "p99_ms": 5500.0,
+            "max_ms": 5633.55
+          },
+          "/api/items?q=...": {
+            "request_count": 1190,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 40.5993,
+            "failures_per_sec": 0.0,
+            "median_ms": 310.0,
+            "avg_ms": 311.94,
+            "min_ms": 61.56,
+            "p95_ms": 530.0,
+            "p99_ms": 640.0,
+            "max_ms": 774.09
+          },
+          "/api/quotes/{id}/award": {
+            "request_count": 256,
+            "failure_count": 0,
+            "error_rate_pct": 0.0,
+            "requests_per_sec": 8.734,
+            "failures_per_sec": 0.0,
+            "median_ms": 180.0,
+            "avg_ms": 536.9,
+            "min_ms": 47.47,
+            "p95_ms": 2700.0,
+            "p99_ms": 5100.0,
+            "max_ms": 5653.37
+          }
+        },
+        "slowest_endpoint_by_p95": {
+          "name": "/api/items/{id}/restock",
+          "request_count": 536,
+          "failure_count": 5,
+          "error_rate_pct": 0.9328,
+          "requests_per_sec": 18.2867,
+          "failures_per_sec": 0.1706,
+          "median_ms": 180.0,
+          "avg_ms": 541.06,
+          "min_ms": 31.03,
+          "p95_ms": 2800.0,
+          "p99_ms": 5500.0,
+          "max_ms": 5633.55
+        },
+        "slowest_endpoint_by_avg": {
+          "name": "/api/items/{id}/restock",
+          "request_count": 536,
+          "failure_count": 5,
+          "error_rate_pct": 0.9328,
+          "requests_per_sec": 18.2867,
+          "failures_per_sec": 0.1706,
+          "median_ms": 180.0,
+          "avg_ms": 541.06,
+          "min_ms": 31.03,
+          "p95_ms": 2800.0,
+          "p99_ms": 5500.0,
+          "max_ms": 5633.55
+        },
+        "failure_rows": [
+          {
+            "Method": "POST",
+            "Name": "/api/items/{id}/restock",
+            "Error": "HTTPError('500 Server Error: Internal Server Error for url: /api/items/{id}/restock')",
+            "Occurrences": "5",
+            "First Seen": "2026-12-19T16:18:31Z",
+            "Last Seen": "2026-12-19T16:18:50Z"
+          },
+          {
+            "Method": "POST",
+            "Name": "/api/items/{id}/consume",
+            "Error": "HTTPError('500 Server Error: Internal Server Error for url: /api/items/{id}/consume')",
+            "Occurrences": "4",
+            "First Seen": "2026-12-19T16:18:35Z",
+            "Last Seen": "2026-12-19T16:18:44Z"
+          }
+        ]
+      },
+      "application_http_failures_observed": 9
+    }
+  ],
+  "load_db_copy": {
+    "source_db": "C:\\exin-lab-ops\\benchmarks\\bench.db",
+    "load_db": "C:\\exin-lab-ops\\benchmarks\\load.db",
+    "row_counts": {
+      "app_user": 3,
+      "session": 0,
+      "login_throttle": 0,
+      "app_setting": 2,
+      "item": 10000,
+      "quote": 20000,
+      "purchase_order": 10000,
+      "lot": 20000,
+      "audit_log": 40000
+    },
+    "total_rows": 100005,
+    "user_version": 3,
+    "journal_mode": "wal"
+  },
+  "server": {
+    "base_url": "http://127.0.0.1:63886",
+    "health_status": 200,
+    "health_body": {
+      "status": "ok"
+    },
+    "server_log": "C:\\exin-lab-ops\\benchmarks\\raw\\load_server_20261219T161701Z.log"
+  },
+  "login": {
+    "status": 200,
+    "elapsed_ms": 232.63,
+    "note": "PBKDF2 210k login performed once outside Locust; excluded from RPS"
+  },
+  "steady_state_stages": [
+    {
+      "name": "10",
+      "users": 10,
+      "duration_s": 30,
+      "request_count": 1428,
+      "failure_count": 0,
+      "error_rate_pct": 0.0,
+      "requests_per_sec": 49.4449,
+      "failures_per_sec": 0.0,
+      "median_ms": 41.0,
+      "avg_ms": 46.9,
+      "min_ms": 10.57,
+      "p95_ms": 98.0,
+      "p99_ms": 150.0,
+      "max_ms": 288.74,
+      "slowest_endpoint_by_p95": "/api/items?q=..."
+    },
+    {
+      "name": "25",
+      "users": 25,
+      "duration_s": 30,
+      "request_count": 2464,
+      "failure_count": 0,
+      "error_rate_pct": 0.0,
+      "requests_per_sec": 84.9631,
+      "failures_per_sec": 0.0,
+      "median_ms": 130.0,
+      "avg_ms": 140.35,
+      "min_ms": 12.69,
+      "p95_ms": 270.0,
+      "p99_ms": 380.0,
+      "max_ms": 1675.9,
+      "slowest_endpoint_by_p95": "/api/quotes/{id}/award"
+    },
+    {
+      "name": "50",
+      "users": 50,
+      "duration_s": 30,
+      "request_count": 2514,
+      "failure_count": 9,
+      "error_rate_pct": 0.358,
+      "requests_per_sec": 85.7703,
+      "failures_per_sec": 0.3071,
+      "median_ms": 240.0,
+      "avg_ms": 420.77,
+      "min_ms": 23.88,
+      "p95_ms": 1600.0,
+      "p99_ms": 4000.0,
+      "max_ms": 5702.95,
+      "slowest_endpoint_by_p95": "/api/items/{id}/restock"
+    }
+  ],
+  "cleanup": {
+    "load_db_removed": true,
+    "load_db_wal_removed": true,
+    "load_db_shm_removed": true
+  }
+}

@@ -103,6 +103,8 @@ CREATE TABLE purchase_order (
     received_at     TIMESTAMP
 );
 CREATE INDEX idx_po_status ON purchase_order(status, last_followup_at);
+CREATE INDEX idx_po_chase ON purchase_order(last_followup_at)
+    WHERE is_import = 1 AND status NOT IN ('received', 'cancelled');
 CREATE INDEX idx_po_item ON purchase_order(item_id);
 -- One live PO per quote; a cancelled PO frees its quote for a re-award.
 CREATE UNIQUE INDEX idx_po_one_per_quote
@@ -123,6 +125,7 @@ CREATE TABLE lot (
     created_at     TIMESTAMP NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX idx_lot_item_expiry ON lot(item_id, expiry_date);
+CREATE INDEX idx_lot_expiring ON lot(expiry_date, id) WHERE quantity > 0;
 
 CREATE TABLE audit_log (
     id          INTEGER PRIMARY KEY,

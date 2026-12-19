@@ -1,0 +1,33 @@
+[2026-12-20 00:15:24,427] andrew/INFO/locust.main: Starting Locust 2.48.0
+[2026-12-20 00:15:24,432] andrew/INFO/locust.main: Run time limit set to 30 seconds
+[2026-12-20 00:15:24,435] andrew/INFO/locust.runners: Ramping to 50 users at a rate of 50.00 per second
+[2026-12-20 00:15:24,450] andrew/INFO/locust.runners: All users spawned: {"SynapseUser": 50} (50 total users)
+[2026-12-20 00:15:53,450] andrew/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-20 00:15:54,028] andrew/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /api/items/{id}/consume                                                          458     4(0.87%) |    477      17    5640    170 |   15.48        0.14
+POST     /api/items/{id}/restock                                                          438     3(0.68%) |    479      30    5751    170 |   14.80        0.10
+GET      /api/items?q=...                                                                1161     0(0.00%) |    506      53     953    490 |   39.23        0.00
+POST     /api/quotes/{id}/award                                                           214     1(0.47%) |    467      38    5867    190 |    7.23        0.03
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2271     8(0.35%) |    491      17    5867    390 |   76.74        0.27
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /api/items/{id}/consume                                                               170    230    310    390   1100   2600   3800   5300   5600   5600   5600    458
+POST     /api/items/{id}/restock                                                               170    240    320    470   1200   2500   3900   4600   5751   5751   5751    438
+GET      /api/items?q=...                                                                      490    550    600    640    730    800    860    880    940    950    950   1161
+POST     /api/quotes/{id}/award                                                                190    270    350    500   1300   2000   2800   3000   5867   5867   5867    214
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                            390    490    560    610    780   1100   2600   3600   5600   5867   5867   2271
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1                  POST /api/quotes/{id}/award: HTTPError('500 Server Error: Internal Server Error for url: /api/quotes/{id}/award')
+4                  POST /api/items/{id}/consume: HTTPError('500 Server Error: Internal Server Error for url: /api/items/{id}/consume')
+3                  POST /api/items/{id}/restock: HTTPError('500 Server Error: Internal Server Error for url: /api/items/{id}/restock')
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+

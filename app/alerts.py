@@ -59,6 +59,9 @@ def expiring(conn):
 
 def chase(conn, hours):
     """Active import shipments silent for >= `hours` since the last follow-up."""
+    # last_followup_at is stored as 'YYYY-MM-DD HH:MM:SS' in UTC (no T/zone),
+    # so this range predicate is equivalent to the former julianday() check.
+    cutoff = f"{-int(hours):+d} hours"
     rows = conn.execute(
         """SELECT p.id, p.supplier_name, p.status, i.name AS item,
                   CAST((julianday('now') - julianday(p.last_followup_at)) * 24 AS INTEGER)
@@ -66,9 +69,9 @@ def chase(conn, hours):
              FROM purchase_order p JOIN item i ON i.id = p.item_id
             WHERE p.is_import = 1
               AND p.status NOT IN ('received', 'cancelled')
-              AND (julianday('now') - julianday(p.last_followup_at)) * 24 >= ?
-            ORDER BY hours_since DESC""",
-        (hours,),
+              AND p.last_followup_at <= datetime('now', ?)
+            ORDER BY p.last_followup_at ASC""",
+        (cutoff,),
     ).fetchall()
     return [dict(r) for r in rows]
 

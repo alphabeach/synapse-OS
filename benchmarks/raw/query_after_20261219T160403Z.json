@@ -1,0 +1,883 @@
+{
+  "label": "after",
+  "timestamp_utc": "20261219T160403Z",
+  "db": {
+    "db_path": "C:\\exin-lab-ops\\benchmarks\\bench.db",
+    "file_bytes": 13238272,
+    "page_count": 3232,
+    "page_size": 4096,
+    "allocated_bytes": 13238272,
+    "freelist_count": 0,
+    "journal_mode": "wal"
+  },
+  "db_after": {
+    "db_path": "C:\\exin-lab-ops\\benchmarks\\bench.db",
+    "file_bytes": 13238272,
+    "page_count": 3232,
+    "page_size": 4096,
+    "allocated_bytes": 13238272,
+    "freelist_count": 0,
+    "journal_mode": "wal"
+  },
+  "method": {
+    "cold": "fresh sqlite3 connection per sample; timing covers execute+fetchall only (connection and PRAGMAs outside timer); fresh connection SQLite page cache",
+    "warm": "one connection; one untimed warm-up; timing covers repeated execute+fetchall",
+    "connection_pragmas": [
+      "foreign_keys=ON",
+      "busy_timeout=5000",
+      "journal_mode=WAL"
+    ],
+    "p95": "nearest-rank ceil(0.95*n)"
+  },
+  "queries": [
+    {
+      "name": "items_list",
+      "source": "app/routes/inventory.py GET /api/items (no q)",
+      "row_count": 10000,
+      "sql": "\n    SELECT i.*, (\n        SELECT l.location FROM lot l\n         WHERE l.item_id = i.id AND l.quantity > 0\n         ORDER BY l.expiry_date, l.id LIMIT 1\n    ) AS storage_location\n      FROM item i\n     ORDER BY i.status = 'deprecated', i.name\n",
+      "params": [],
+      "explain_query_plan": [
+        "SCAN i",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 33.7667,
+        "min_ms": 31.0539,
+        "median_ms": 32.4404,
+        "p95_ms": 38.2244,
+        "max_ms": 38.2244
+      },
+      "cold_samples_ms": [
+        38.2244,
+        38.1353,
+        35.5875,
+        32.4857,
+        33.5401,
+        31.996,
+        32.3952,
+        32.1935,
+        31.0539,
+        32.0553
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 33.2607,
+        "min_ms": 30.1612,
+        "median_ms": 32.5285,
+        "p95_ms": 35.0571,
+        "max_ms": 58.3776
+      },
+      "warm_samples_ms": [
+        31.2578,
+        30.9688,
+        31.7964,
+        32.8161,
+        30.5447,
+        30.1612,
+        34.6034,
+        30.3221,
+        32.0561,
+        31.0904,
+        32.513,
+        58.3776,
+        35.0571,
+        31.279,
+        32.5907,
+        33.4491,
+        33.4198,
+        31.9714,
+        32.9901,
+        34.0988,
+        32.6818,
+        32.544,
+        32.1588,
+        32.9906,
+        32.0237,
+        31.2521,
+        31.99,
+        33.5781,
+        32.9333,
+        34.3052
+      ]
+    },
+    {
+      "name": "items_search",
+      "source": "app/routes/inventory.py GET /api/items?q=Reagent 01",
+      "row_count": 167,
+      "sql": "\n    SELECT i.*, (\n        SELECT l.location FROM lot l\n         WHERE l.item_id = i.id AND l.quantity > 0\n         ORDER BY l.expiry_date, l.id LIMIT 1\n    ) AS storage_location\n      FROM item i\n     WHERE i.name LIKE ? ESCAPE '\\'\n     ORDER BY i.status = 'deprecated', i.name\n",
+      "params": [
+        "%Reagent 01%"
+      ],
+      "explain_query_plan": [
+        "SCAN i",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH l USING INDEX idx_lot_item_expiry (item_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 2.8716,
+        "min_ms": 2.2425,
+        "median_ms": 2.9242,
+        "p95_ms": 3.6428,
+        "max_ms": 3.6428
+      },
+      "cold_samples_ms": [
+        3.6428,
+        2.9379,
+        2.3165,
+        3.2603,
+        2.2425,
+        2.525,
+        3.362,
+        2.4318,
+        2.9105,
+        3.0862
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 1.9071,
+        "min_ms": 1.34,
+        "median_ms": 1.7368,
+        "p95_ms": 2.9118,
+        "max_ms": 3.333
+      },
+      "warm_samples_ms": [
+        2.2695,
+        2.9118,
+        2.0811,
+        3.333,
+        2.4148,
+        1.8115,
+        1.7275,
+        1.6728,
+        1.6884,
+        2.2435,
+        2.3041,
+        2.1795,
+        1.686,
+        1.5516,
+        1.5395,
+        1.5527,
+        1.5291,
+        1.5821,
+        1.7578,
+        2.3749,
+        1.8041,
+        1.746,
+        1.5635,
+        1.4033,
+        1.4445,
+        1.447,
+        1.34,
+        1.3512,
+        2.0891,
+        2.8138
+      ]
+    },
+    {
+      "name": "dashboard_low_stock",
+      "source": "app/alerts.py low_stock()",
+      "row_count": 9901,
+      "sql": "\n    SELECT id, name, unit, quantity_on_hand, daily_burn_rate,\n           safety_stock, lead_time_days\n      FROM item WHERE status = 'active'\n",
+      "params": [],
+      "explain_query_plan": [
+        "SCAN item"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 14.1905,
+        "min_ms": 13.7166,
+        "median_ms": 14.015,
+        "p95_ms": 15.5473,
+        "max_ms": 15.5473
+      },
+      "cold_samples_ms": [
+        13.9276,
+        14.419,
+        13.8403,
+        13.7166,
+        14.1333,
+        15.5473,
+        13.9296,
+        13.8931,
+        14.1004,
+        14.3981
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 12.9787,
+        "min_ms": 11.743,
+        "median_ms": 12.7694,
+        "p95_ms": 14.4004,
+        "max_ms": 15.2257
+      },
+      "warm_samples_ms": [
+        12.4806,
+        13.1162,
+        14.242,
+        13.7228,
+        14.1523,
+        12.7806,
+        13.2623,
+        13.9846,
+        15.2257,
+        13.1031,
+        13.2807,
+        12.5094,
+        12.2235,
+        13.8007,
+        12.8659,
+        12.4261,
+        11.8731,
+        12.9323,
+        14.4004,
+        12.7583,
+        12.137,
+        12.4563,
+        12.1774,
+        12.6192,
+        11.9281,
+        12.2734,
+        12.5546,
+        12.4512,
+        11.743,
+        13.8798
+      ]
+    },
+    {
+      "name": "dashboard_expiring",
+      "source": "app/alerts.py expiring()",
+      "row_count": 390,
+      "sql": "\n    SELECT l.id AS lot_id, l.lot_number, l.expiry_date, l.quantity,\n           i.id AS item_id, i.name AS item\n      FROM lot l JOIN item i ON i.id = l.item_id\n     WHERE l.quantity > 0 AND i.status = 'active'\n       AND l.expiry_date <= date('now', '+8 hours', '+30 day')\n     ORDER BY l.expiry_date, l.id\n",
+      "params": [],
+      "explain_query_plan": [
+        "SEARCH l USING INDEX idx_lot_expiring (expiry_date<?)",
+        "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 4.2623,
+        "min_ms": 3.3185,
+        "median_ms": 4.0088,
+        "p95_ms": 6.5729,
+        "max_ms": 6.5729
+      },
+      "cold_samples_ms": [
+        6.5729,
+        4.3267,
+        3.3829,
+        3.4302,
+        3.4744,
+        3.3185,
+        3.9979,
+        4.0197,
+        4.5704,
+        5.5299
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 3.5928,
+        "min_ms": 2.1384,
+        "median_ms": 3.2169,
+        "p95_ms": 5.5812,
+        "max_ms": 6.8977
+      },
+      "warm_samples_ms": [
+        4.6344,
+        4.8962,
+        6.8977,
+        4.4504,
+        5.1918,
+        4.2507,
+        5.0112,
+        4.4923,
+        4.4348,
+        3.2979,
+        2.8935,
+        5.3262,
+        5.5812,
+        3.6172,
+        3.1359,
+        2.837,
+        2.4799,
+        2.4298,
+        2.1895,
+        2.1451,
+        2.386,
+        2.696,
+        2.2324,
+        2.2481,
+        2.4859,
+        2.2189,
+        2.1384,
+        2.8524,
+        3.3243,
+        5.0102
+      ]
+    },
+    {
+      "name": "dashboard_chase",
+      "source": "app/alerts.py chase()",
+      "row_count": 624,
+      "sql": "\n    SELECT p.id, p.supplier_name, p.status, i.name AS item,\n           CAST((julianday('now') - julianday(p.last_followup_at)) * 24 AS INTEGER)\n               AS hours_since\n      FROM purchase_order p JOIN item i ON i.id = p.item_id\n     WHERE p.is_import = 1\n       AND p.status NOT IN ('received', 'cancelled')\n       AND p.last_followup_at <= datetime('now', ?)\n     ORDER BY p.last_followup_at ASC\n",
+      "params": [
+        "-48 hours"
+      ],
+      "explain_query_plan": [
+        "SEARCH p USING INDEX idx_po_chase (last_followup_at<?)",
+        "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 7.5679,
+        "min_ms": 4.0888,
+        "median_ms": 7.1569,
+        "p95_ms": 14.8831,
+        "max_ms": 14.8831
+      },
+      "cold_samples_ms": [
+        4.9787,
+        6.5862,
+        7.5818,
+        5.3278,
+        6.9739,
+        9.9863,
+        7.3399,
+        4.0888,
+        7.9329,
+        14.8831
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 4.3759,
+        "min_ms": 1.8237,
+        "median_ms": 3.1479,
+        "p95_ms": 9.9318,
+        "max_ms": 25.9211
+      },
+      "warm_samples_ms": [
+        4.5405,
+        4.7663,
+        4.4327,
+        3.1561,
+        3.1397,
+        4.8029,
+        3.6387,
+        2.026,
+        2.3006,
+        1.9869,
+        2.3276,
+        6.2305,
+        9.9318,
+        1.8786,
+        5.0309,
+        3.8926,
+        2.5749,
+        1.8614,
+        1.9031,
+        2.7399,
+        6.2486,
+        2.0386,
+        6.4742,
+        25.9211,
+        1.8237,
+        2.368,
+        4.7774,
+        3.9235,
+        2.571,
+        1.97
+      ]
+    },
+    {
+      "name": "dashboard_open_pos",
+      "source": "app/alerts.py attention() open_pos",
+      "row_count": 1,
+      "sql": "\n    SELECT COUNT(*) FROM purchase_order\n     WHERE status NOT IN ('received', 'cancelled')\n",
+      "params": [],
+      "explain_query_plan": [
+        "SCAN purchase_order USING COVERING INDEX idx_po_status"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 2.2137,
+        "min_ms": 1.3822,
+        "median_ms": 2.0146,
+        "p95_ms": 4.4562,
+        "max_ms": 4.4562
+      },
+      "cold_samples_ms": [
+        2.3107,
+        1.5444,
+        2.0218,
+        2.0358,
+        4.4562,
+        1.7554,
+        2.7017,
+        1.9215,
+        2.0075,
+        1.3822
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 1.2964,
+        "min_ms": 0.6262,
+        "median_ms": 1.3656,
+        "p95_ms": 1.5723,
+        "max_ms": 2.8292
+      },
+      "warm_samples_ms": [
+        1.4217,
+        1.43,
+        1.2922,
+        1.5384,
+        1.3788,
+        1.4231,
+        1.4003,
+        1.4342,
+        1.4569,
+        1.3796,
+        1.5723,
+        1.3843,
+        1.3524,
+        1.2316,
+        1.5249,
+        1.1043,
+        0.6262,
+        0.9138,
+        1.3147,
+        1.1466,
+        0.8135,
+        0.824,
+        1.4852,
+        1.4151,
+        0.7786,
+        0.6992,
+        2.8292,
+        1.275,
+        1.1567,
+        1.2902
+      ]
+    },
+    {
+      "name": "dashboard_spend",
+      "source": "app/alerts.py attention() spend",
+      "row_count": 1,
+      "sql": "\n    SELECT COALESCE(SUM(landed_cost_php), 0)\n      FROM purchase_order WHERE status = 'received'\n",
+      "params": [],
+      "explain_query_plan": [
+        "SEARCH purchase_order USING INDEX idx_po_status (status=?)"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 4.4164,
+        "min_ms": 3.2696,
+        "median_ms": 4.0834,
+        "p95_ms": 6.5032,
+        "max_ms": 6.5032
+      },
+      "cold_samples_ms": [
+        6.5032,
+        3.9876,
+        3.9435,
+        3.6152,
+        5.9726,
+        3.4849,
+        4.7602,
+        4.1792,
+        4.4476,
+        3.2696
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 1.0026,
+        "min_ms": 0.5762,
+        "median_ms": 0.9703,
+        "p95_ms": 1.9992,
+        "max_ms": 2.3063
+      },
+      "warm_samples_ms": [
+        1.3201,
+        1.3976,
+        1.4567,
+        1.4818,
+        1.0974,
+        1.0615,
+        1.0223,
+        0.658,
+        0.5762,
+        0.5988,
+        0.5832,
+        0.6146,
+        0.6326,
+        0.6516,
+        0.6141,
+        0.7444,
+        0.9688,
+        1.002,
+        1.0387,
+        0.9718,
+        1.1895,
+        0.7081,
+        0.8367,
+        0.797,
+        0.577,
+        1.0878,
+        0.6968,
+        1.3887,
+        2.3063,
+        1.9992
+      ]
+    },
+    {
+      "name": "dashboard_active_items",
+      "source": "app/alerts.py attention() active_items",
+      "row_count": 1,
+      "sql": "SELECT COUNT(*) FROM item WHERE status = 'active'",
+      "params": [],
+      "explain_query_plan": [
+        "SCAN item"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 2.4777,
+        "min_ms": 1.4827,
+        "median_ms": 2.5644,
+        "p95_ms": 3.2451,
+        "max_ms": 3.2451
+      },
+      "cold_samples_ms": [
+        2.351,
+        3.2451,
+        2.6109,
+        2.6414,
+        2.3416,
+        2.5179,
+        2.7701,
+        2.6976,
+        2.1192,
+        1.4827
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 1.5489,
+        "min_ms": 0.5416,
+        "median_ms": 1.4745,
+        "p95_ms": 2.5599,
+        "max_ms": 3.7163
+      },
+      "warm_samples_ms": [
+        1.293,
+        1.7623,
+        1.0796,
+        1.4163,
+        0.7399,
+        0.5416,
+        0.9573,
+        0.6755,
+        1.5142,
+        0.8616,
+        0.6051,
+        0.8718,
+        1.4766,
+        2.1252,
+        1.7105,
+        1.2594,
+        1.6852,
+        3.7163,
+        2.5599,
+        2.4247,
+        2.441,
+        2.3446,
+        1.7213,
+        1.4724,
+        0.6859,
+        1.0023,
+        1.5185,
+        1.2622,
+        2.3087,
+        2.4331
+      ]
+    },
+    {
+      "name": "dashboard_attention_db",
+      "source": "app/alerts.py attention() all SQL statements in one pass",
+      "row_count": null,
+      "sql": null,
+      "params": null,
+      "explain_query_plan": [
+        {
+          "sql": "SELECT value FROM app_setting WHERE key = ?",
+          "params": [
+            "boc_buffer_days"
+          ],
+          "plan": [
+            "SEARCH app_setting USING INDEX sqlite_autoindex_app_setting_1 (key=?)"
+          ]
+        },
+        {
+          "sql": "SELECT value FROM app_setting WHERE key = ?",
+          "params": [
+            "chase_hours"
+          ],
+          "plan": [
+            "SEARCH app_setting USING INDEX sqlite_autoindex_app_setting_1 (key=?)"
+          ]
+        },
+        {
+          "sql": "SELECT id, name, unit, quantity_on_hand, daily_burn_rate, safety_stock, lead_time_days FROM item WHERE status = 'active'",
+          "params": [],
+          "plan": [
+            "SCAN item"
+          ]
+        },
+        {
+          "sql": "SELECT l.id AS lot_id, l.lot_number, l.expiry_date, l.quantity, i.id AS item_id, i.name AS item FROM lot l JOIN item i ON i.id = l.item_id WHERE l.quantity > 0 AND i.status = 'active' AND l.expiry_date <= date('now', '+8 hours', '+30 day') ORDER BY l.expiry_date, l.id",
+          "params": [],
+          "plan": [
+            "SEARCH l USING INDEX idx_lot_expiring (expiry_date<?)",
+            "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        },
+        {
+          "sql": "SELECT p.id, p.supplier_name, p.status, i.name AS item, CAST((julianday('now') - julianday(p.last_followup_at)) * 24 AS INTEGER) AS hours_since FROM purchase_order p JOIN item i ON i.id = p.item_id WHERE p.is_import = 1 AND p.status NOT IN ('received', 'cancelled') AND p.last_followup_at <= datetime('now', ?) ORDER BY p.last_followup_at ASC",
+          "params": [
+            "-48 hours"
+          ],
+          "plan": [
+            "SEARCH p USING INDEX idx_po_chase (last_followup_at<?)",
+            "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM purchase_order WHERE status NOT IN ('received', 'cancelled')",
+          "params": [],
+          "plan": [
+            "SCAN purchase_order USING COVERING INDEX idx_po_status"
+          ]
+        },
+        {
+          "sql": "SELECT COALESCE(SUM(landed_cost_php), 0) FROM purchase_order WHERE status = 'received'",
+          "params": [],
+          "plan": [
+            "SEARCH purchase_order USING INDEX idx_po_status (status=?)"
+          ]
+        },
+        {
+          "sql": "SELECT COUNT(*) FROM item WHERE status = 'active'",
+          "params": [],
+          "plan": [
+            "SCAN item"
+          ]
+        }
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 42.0405,
+        "min_ms": 28.6537,
+        "median_ms": 42.224,
+        "p95_ms": 54.0162,
+        "max_ms": 54.0162
+      },
+      "cold_samples_ms": [
+        44.4533,
+        34.8464,
+        50.6402,
+        49.3711,
+        54.0162,
+        39.9947,
+        29.7477,
+        51.2332,
+        37.4483,
+        28.6537
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 32.4611,
+        "min_ms": 24.0443,
+        "median_ms": 31.2895,
+        "p95_ms": 44.0789,
+        "max_ms": 45.2555
+      },
+      "warm_samples_ms": [
+        44.0789,
+        42.1571,
+        30.9954,
+        35.2199,
+        31.0101,
+        31.1552,
+        30.9223,
+        36.5845,
+        24.0443,
+        33.0409,
+        45.2555,
+        29.5822,
+        41.1085,
+        35.8034,
+        42.4504,
+        28.4038,
+        25.4228,
+        29.7854,
+        35.2148,
+        34.4161,
+        26.8465,
+        31.4662,
+        25.9048,
+        28.9204,
+        27.1272,
+        32.665,
+        31.4237,
+        34.4308,
+        24.2912,
+        24.1046
+      ]
+    },
+    {
+      "name": "quotes_list",
+      "source": "app/routes/quotes.py GET /api/quotes (no item_id)",
+      "row_count": 20000,
+      "sql": "\n    SELECT q.*, i.name AS item\n      FROM quote q JOIN item i ON i.id = q.item_id\n     ORDER BY q.item_id,\n              CASE q.status WHEN 'primary' THEN 0 WHEN 'backup' THEN 1\n                            WHEN 'draft' THEN 2 ELSE 3 END, q.id\n",
+      "params": [],
+      "explain_query_plan": [
+        "SCAN q USING INDEX idx_quote_item",
+        "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)",
+        "USE TEMP B-TREE FOR LAST 2 TERMS OF ORDER BY"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 114.529,
+        "min_ms": 95.916,
+        "median_ms": 108.9847,
+        "p95_ms": 151.9256,
+        "max_ms": 151.9256
+      },
+      "cold_samples_ms": [
+        151.9256,
+        103.1307,
+        130.2931,
+        131.1354,
+        95.916,
+        103.4564,
+        114.513,
+        117.3655,
+        100.5432,
+        97.0111
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 108.8821,
+        "min_ms": 80.2605,
+        "median_ms": 106.4851,
+        "p95_ms": 150.5613,
+        "max_ms": 156.2437
+      },
+      "warm_samples_ms": [
+        123.3417,
+        114.5096,
+        92.1047,
+        96.1973,
+        80.7183,
+        100.4159,
+        102.8562,
+        100.118,
+        131.3241,
+        89.5064,
+        109.4739,
+        105.2792,
+        106.58,
+        85.6106,
+        106.9586,
+        95.8398,
+        80.2605,
+        106.3902,
+        99.2703,
+        117.876,
+        156.2437,
+        132.8235,
+        99.1243,
+        84.5466,
+        121.5588,
+        110.0647,
+        131.4908,
+        126.2475,
+        109.1711,
+        150.5613
+      ]
+    },
+    {
+      "name": "po_list",
+      "source": "app/routes/customs.py GET /api/purchase-orders",
+      "row_count": 10000,
+      "sql": "\n    SELECT p.*, i.name AS item, i.unit, q.supplier_type,\n           CAST((julianday('now') - julianday(p.last_followup_at)) * 24\n                AS INTEGER) AS hours_since\n      FROM purchase_order p\n      JOIN item i ON i.id = p.item_id\n      JOIN quote q ON q.id = p.quote_id\n     ORDER BY p.id DESC\n",
+      "params": [],
+      "explain_query_plan": [
+        "SCAN p",
+        "SEARCH i USING INTEGER PRIMARY KEY (rowid=?)",
+        "SEARCH q USING INTEGER PRIMARY KEY (rowid=?)"
+      ],
+      "cold_fresh_connection": {
+        "samples": 10,
+        "avg_ms": 71.7675,
+        "min_ms": 50.5098,
+        "median_ms": 67.2357,
+        "p95_ms": 114.5978,
+        "max_ms": 114.5978
+      },
+      "cold_samples_ms": [
+        62.7436,
+        70.156,
+        50.5098,
+        64.3155,
+        73.7217,
+        59.5977,
+        80.5005,
+        60.8701,
+        114.5978,
+        80.662
+      ],
+      "warm_same_connection": {
+        "samples": 30,
+        "avg_ms": 65.9064,
+        "min_ms": 48.0598,
+        "median_ms": 66.5807,
+        "p95_ms": 77.71,
+        "max_ms": 86.4019
+      },
+      "warm_samples_ms": [
+        70.621,
+        63.7354,
+        71.6309,
+        57.1316,
+        66.0331,
+        62.7721,
+        56.2707,
+        71.4765,
+        77.71,
+        70.449,
+        65.1779,
+        67.3375,
+        63.9241,
+        68.6533,
+        54.8518,
+        72.6547,
+        68.9145,
+        61.703,
+        51.3181,
+        64.2395,
+        48.0598,
+        71.2703,
+        66.305,
+        66.8565,
+        64.9944,
+        66.9015,
+        67.3908,
+        67.2206,
+        65.1877,
+        86.4019
+      ]
+    }
+  ]
+}

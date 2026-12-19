@@ -90,6 +90,8 @@ def test_v1_database_upgrades_to_partial_unique_po_index(tmp_path, monkeypatch):
         )
     }
     assert "idx_po_one_per_quote" in indexes
+    assert "idx_lot_expiring" in indexes
+    assert "idx_po_chase" in indexes
 
     conn = sqlite3.connect(str(path))
     try:

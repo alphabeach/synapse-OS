@@ -1,0 +1,52 @@
+INFO:     Started server process [17260]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:54610 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54617 - "POST /api/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54621 - "POST /api/items/1/consume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54623 - "POST /api/items/1/consume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54642 - "POST /api/items/1/consume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54636 - "POST /api/items/1/consume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54625 - "POST /api/items/1/consume HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54633 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54638 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54620 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54643 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54634 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54632 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54630 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54635 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54646 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54651 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54626 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54639 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54644 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54645 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54628 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54647 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54652 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54641 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54653 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54654 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54655 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54661 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54659 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54663 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54662 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54664 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54666 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54667 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54618 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54640 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54656 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54658 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54619 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54657 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54637 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54660 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54627 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54665 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54624 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54648 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:54629 - "POST /api/items/1/consume HTTP/1.1" 400 Bad Request

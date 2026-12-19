@@ -1,0 +1,619 @@
+Synapse OS concurrency / overselling proof (seeded synthetic local benchmark)
+timestamp_utc=20261219T161131Z
+db_path=C:\exin-lab-ops\benchmarks\concurrency.db
+environment_checks={
+  "pragmas_from_app_db_get_conn": {
+    "journal_mode": "wal",
+    "busy_timeout": 5000,
+    "foreign_keys": 1
+  },
+  "schema_user_version": 3,
+  "source_checks": {
+    "consume": {
+      "uses_begin_immediate": true,
+      "uses_get_conn_pragmas": true,
+      "is_sync_def": true
+    },
+    "award_quote": {
+      "uses_begin_immediate": true,
+      "uses_get_conn_pragmas": true,
+      "is_sync_def": true
+    }
+  }
+}
+server={
+  "base_url": "http://127.0.0.1:56975",
+  "health_status": 200,
+  "health_body": {
+    "status": "ok"
+  },
+  "db_path": "C:\\exin-lab-ops\\benchmarks\\concurrency.db"
+}
+login={
+  "status": 200,
+  "body": {
+    "id": 1,
+    "username": "member",
+    "full_name": "Lab Scientist",
+    "role": "member"
+  }
+}
+traced=[
+  "PRAGMA journal_mode",
+  "PRAGMA busy_timeout",
+  "BEGIN IMMEDIATE",
+  "ROLLBACK"
+]
+summary={
+  "status_counts": {
+    "400": 45,
+    "200": 5
+  },
+  "success_count": 5,
+  "rejection_count": 45,
+  "insufficient_stock_count": 45,
+  "server_errors": 0,
+  "transport_errors": 0,
+  "sample_success_body": {
+    "id": 1,
+    "name": "Concurrency Test SKU",
+    "category": "reagent",
+    "unit": "vial",
+    "quantity_on_hand": 0,
+    "daily_burn_rate": 0.0,
+    "safety_stock": 0,
+    "lead_time_days": 0,
+    "unit_cost_php": 100.0,
+    "status": "active",
+    "created_at": "2026-12-19 16:11:32",
+    "storage_location": null,
+    "reorder_level": 0,
+    "low": true
+  },
+  "sample_rejection_body": {
+    "detail": "insufficient stock: 0 on hand"
+  }
+}
+checks={
+  "exactly_5_successes": true,
+  "exactly_45_insufficient_400s": true,
+  "zero_5xx": true,
+  "zero_transport_errors": true,
+  "final_item_stock_zero": true,
+  "final_lot_sum_zero": true,
+  "consume_audit_count_5": true,
+  "consumed_from_ledger_5": true,
+  "ledger_5_minus_5_zero": true,
+  "ledger_matches_final_stock": true,
+  "pragma_journal_mode_wal": true,
+  "pragma_busy_timeout_5000": true,
+  "consume_and_award_begin_immediate": true
+}
+reconciliation={
+  "initial_stock": 5,
+  "final_item_stock": 0,
+  "item_status": "active",
+  "lots": [
+    {
+      "id": 1,
+      "lot_number": "CONC-LOT-1",
+      "quantity": 0
+    }
+  ],
+  "final_lot_sum": 0,
+  "consume_audit_rows": [
+    {
+      "id": 2,
+      "action": "stock.consume",
+      "entity_type": "item",
+      "entity_id": 1,
+      "detail": "-1 (concurrency-50)",
+      "username": "member"
+    },
+    {
+      "id": 3,
+      "action": "stock.consume",
+      "entity_type": "item",
+      "entity_id": 1,
+      "detail": "-1 (concurrency-50)",
+      "username": "member"
+    },
+    {
+      "id": 4,
+      "action": "stock.consume",
+      "entity_type": "item",
+      "entity_id": 1,
+      "detail": "-1 (concurrency-50)",
+      "username": "member"
+    },
+    {
+      "id": 5,
+      "action": "stock.consume",
+      "entity_type": "item",
+      "entity_id": 1,
+      "detail": "-1 (concurrency-50)",
+      "username": "member"
+    },
+    {
+      "id": 6,
+      "action": "stock.consume",
+      "entity_type": "item",
+      "entity_id": 1,
+      "detail": "-1 (concurrency-50)",
+      "username": "member"
+    }
+  ],
+  "consume_audit_count": 5,
+  "consumed_from_audit_ledger": 5,
+  "ledger_reconcile_initial_minus_consumed": 0,
+  "ledger_matches_final_stock": true,
+  "unrelated_stock_audit_rows": 0
+}
+responses=[
+  {
+    "i": 0,
+    "status": 400,
+    "elapsed_ms": 206.43,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 1,
+    "status": 400,
+    "elapsed_ms": 200.97,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 2,
+    "status": 400,
+    "elapsed_ms": 579.52,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 3,
+    "status": 400,
+    "elapsed_ms": 309.09,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 4,
+    "status": 400,
+    "elapsed_ms": 480.75,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 5,
+    "status": 400,
+    "elapsed_ms": 707.32,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 6,
+    "status": 400,
+    "elapsed_ms": 231.4,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 7,
+    "status": 400,
+    "elapsed_ms": 216.79,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 8,
+    "status": 400,
+    "elapsed_ms": 691.6,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 9,
+    "status": 400,
+    "elapsed_ms": 388.54,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 10,
+    "status": 400,
+    "elapsed_ms": 206.46,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 11,
+    "status": 400,
+    "elapsed_ms": 450.45,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 12,
+    "status": 400,
+    "elapsed_ms": 224.84,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 13,
+    "status": 200,
+    "elapsed_ms": 179.4,
+    "body": {
+      "id": 1,
+      "name": "Concurrency Test SKU",
+      "category": "reagent",
+      "unit": "vial",
+      "quantity_on_hand": 0,
+      "daily_burn_rate": 0.0,
+      "safety_stock": 0,
+      "lead_time_days": 0,
+      "unit_cost_php": 100.0,
+      "status": "active",
+      "created_at": "2026-12-19 16:11:32",
+      "storage_location": null,
+      "reorder_level": 0,
+      "low": true
+    }
+  },
+  {
+    "i": 14,
+    "status": 400,
+    "elapsed_ms": 189.81,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 15,
+    "status": 400,
+    "elapsed_ms": 593.66,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 16,
+    "status": 400,
+    "elapsed_ms": 356.2,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 17,
+    "status": 400,
+    "elapsed_ms": 210.63,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 18,
+    "status": 400,
+    "elapsed_ms": 796.72,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 19,
+    "status": 400,
+    "elapsed_ms": 188.98,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 20,
+    "status": 400,
+    "elapsed_ms": 817.13,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 21,
+    "status": 400,
+    "elapsed_ms": 201.69,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 22,
+    "status": 400,
+    "elapsed_ms": 202.21,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 23,
+    "status": 400,
+    "elapsed_ms": 200.64,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 24,
+    "status": 400,
+    "elapsed_ms": 401.75,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 25,
+    "status": 400,
+    "elapsed_ms": 201.04,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 26,
+    "status": 400,
+    "elapsed_ms": 208.08,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 27,
+    "status": 400,
+    "elapsed_ms": 200.91,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 28,
+    "status": 200,
+    "elapsed_ms": 88.68,
+    "body": {
+      "id": 1,
+      "name": "Concurrency Test SKU",
+      "category": "reagent",
+      "unit": "vial",
+      "quantity_on_hand": 4,
+      "daily_burn_rate": 0.0,
+      "safety_stock": 0,
+      "lead_time_days": 0,
+      "unit_cost_php": 100.0,
+      "status": "active",
+      "created_at": "2026-12-19 16:11:32",
+      "storage_location": "Bench A",
+      "reorder_level": 0,
+      "low": false
+    }
+  },
+  {
+    "i": 29,
+    "status": 400,
+    "elapsed_ms": 202.06,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 30,
+    "status": 400,
+    "elapsed_ms": 339.56,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 31,
+    "status": 200,
+    "elapsed_ms": 167.28,
+    "body": {
+      "id": 1,
+      "name": "Concurrency Test SKU",
+      "category": "reagent",
+      "unit": "vial",
+      "quantity_on_hand": 1,
+      "daily_burn_rate": 0.0,
+      "safety_stock": 0,
+      "lead_time_days": 0,
+      "unit_cost_php": 100.0,
+      "status": "active",
+      "created_at": "2026-12-19 16:11:32",
+      "storage_location": "Bench A",
+      "reorder_level": 0,
+      "low": false
+    }
+  },
+  {
+    "i": 32,
+    "status": 400,
+    "elapsed_ms": 216.08,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 33,
+    "status": 400,
+    "elapsed_ms": 183.75,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 34,
+    "status": 400,
+    "elapsed_ms": 272.77,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 35,
+    "status": 400,
+    "elapsed_ms": 505.16,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 36,
+    "status": 400,
+    "elapsed_ms": 476.35,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 37,
+    "status": 400,
+    "elapsed_ms": 287.1,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 38,
+    "status": 400,
+    "elapsed_ms": 197.68,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 39,
+    "status": 200,
+    "elapsed_ms": 146.9,
+    "body": {
+      "id": 1,
+      "name": "Concurrency Test SKU",
+      "category": "reagent",
+      "unit": "vial",
+      "quantity_on_hand": 3,
+      "daily_burn_rate": 0.0,
+      "safety_stock": 0,
+      "lead_time_days": 0,
+      "unit_cost_php": 100.0,
+      "status": "active",
+      "created_at": "2026-12-19 16:11:32",
+      "storage_location": "Bench A",
+      "reorder_level": 0,
+      "low": false
+    }
+  },
+  {
+    "i": 40,
+    "status": 400,
+    "elapsed_ms": 195.23,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 41,
+    "status": 400,
+    "elapsed_ms": 230.5,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 42,
+    "status": 400,
+    "elapsed_ms": 476.34,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 43,
+    "status": 400,
+    "elapsed_ms": 412.11,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 44,
+    "status": 200,
+    "elapsed_ms": 141.77,
+    "body": {
+      "id": 1,
+      "name": "Concurrency Test SKU",
+      "category": "reagent",
+      "unit": "vial",
+      "quantity_on_hand": 2,
+      "daily_burn_rate": 0.0,
+      "safety_stock": 0,
+      "lead_time_days": 0,
+      "unit_cost_php": 100.0,
+      "status": "active",
+      "created_at": "2026-12-19 16:11:32",
+      "storage_location": "Bench A",
+      "reorder_level": 0,
+      "low": false
+    }
+  },
+  {
+    "i": 45,
+    "status": 400,
+    "elapsed_ms": 191.26,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 46,
+    "status": 400,
+    "elapsed_ms": 180.17,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 47,
+    "status": 400,
+    "elapsed_ms": 315.33,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 48,
+    "status": 400,
+    "elapsed_ms": 210.98,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  },
+  {
+    "i": 49,
+    "status": 400,
+    "elapsed_ms": 211.51,
+    "body": {
+      "detail": "insufficient stock: 0 on hand"
+    }
+  }
+]
+all_checks_passed=True
